@@ -72,10 +72,7 @@ venv\Scripts\activate
 # Step 2: Install requirements
 pip install flask pandas scikit-learn numpy joblib
 
-# Step 3: Train model
-python train_model.py
-
-# Step 4: Run web app
+# Step 3: Run web app
 python app.py
 🧑‍💻 Developer
 
@@ -84,3 +81,4 @@ python app.py
 🪪 License
 This project is for educational and research purposes only.
 Unauthorized commercial use is prohibited.
+
