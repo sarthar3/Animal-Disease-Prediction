@@ -1,84 +1,63 @@
-# 🧠 Animal Disease Prediction
+# Animal Disease Prediction
 
-A machine learning web application built using **Python (Flask)** that predicts animal diseases based on user-input symptoms.  
-The system leverages trained models (Random Forest / CNN) to classify potential diseases and provides an easy-to-use web interface.
+A Flask web application with a calm, light healthcare UI for dual-mode animal health screening using **symptoms**, **skin photos**, or **both together**.
 
----
+## Features
 
-## 🚀 Features
+- **Flexible Dual-Mode Assessment:** Submit symptoms only, a skin photo only, or both combined (requests with neither are rejected).
+- **Species-Filtered Symptom Model:** Random Forest covering **55 diseases across 9 species** (`Dog`, `Cat`, `Cow`, `Horse`, `Sheep`, `Goat`, `Pig`, `Chicken`, `Rabbit`), trained on merged real Kaggle records (`archive (2)`) + clinically structured veterinary profiles.
+- **Skin Disease Image Classification:**
+  - **Dogs:** `EfficientNetV2-S` (`ikchain/vet-dermatology-canine`, Apache 2.0) — 6 classes, **94.0%** verified accuracy on 433 real test photos. Auto-downloaded and slimmed (`81.6 MB`) on first use.
+  - **Cattle (Cow):** `MobileNetV3-Large` (`17.0 MB`) trained on 3,244 real Kaggle cow images — 3 classes (*Foot and Mouth Disease*, *Healthy*, *Lumpy Skin Disease*), **92.8%** held-out test accuracy (`n=649`).
+  - **Other species:** Falls back to the canine dermatology classifier with a clear species-coverage notice.
+- **Clean Light UI:** Built around the Healthcare & Clinics palette (`#FFFFFF`, `#0F2A3D`, `#0E7C86`, `#E6F4F5`) with drag-and-drop photo preview, urgency badges, overview/next-step guidance, and print-ready summaries.
 
-- 🐄 Predict animal diseases from given symptoms  
-- ⚙️ Flask-based web interface  
-- 📊 Machine learning model training using `train_model.py`  
-- 🔍 Data preprocessing via `preprocess.py`  
-- 🧩 Modular code design for easy updates  
+## Measured Accuracy
 
----
+| Model | Scope | Held-out Metric |
+|---|---|---|
+| Canine Skin (`EfficientNetV2-S`) | 6 classes | **94.0%** (`407/433` real test images) |
+| Cattle Skin (`MobileNetV3-Large`) | 3 classes | **92.8%** (`649` real test images, macro F1 `0.928`) |
+| Symptom Classifier (`Random Forest`) | 55 diseases / 9 species | **91.9%** combined split (`43.4%` pure 53-row Kaggle subset) |
 
-## 📂 Project Structure
+## Project Structure
 
-Animal Disease Prediction/
-│
-├── app.py # Flask application entry point
-├── main.py # ML model loading and prediction logic
-├── preprocess.py # Preprocessing and feature extraction
-├── train_model.py # Model training script
-├── pyproject.toml # Project dependencies and metadata
-├── generated-icon.png # App icon / asset
-└── templates/ # (if present) HTML templates for the frontend
+```
+Animal-Disease-Prediction/
+├── app.py                  # Flask server & dual-mode prediction routes
+├── disease_info.py         # Species, breeds, symptoms & 55-disease metadata
+├── preprocess.py           # Feature-aligned preprocessing for inference
+├── skin_model.py           # Canine & cattle image inference (+ auto-download)
+├── train_model.py          # Symptom Random Forest trainer (Kaggle + profiles)
+├── train_datasets.py       # Cattle MobileNetV3 trainer & canine verifier
+├── train_skin_model.py     # Generic EfficientNetV2-S trainer for custom folders
+├── models/
+│   ├── data_model.pkl      # Compressed symptom model (11.3 MB)
+│   ├── animal_data.csv     # Training dataset used by symptom model
+│   └── skin/
+│       ├── cattle_skin_mobilenet.pt   # Cattle skin model (17.0 MB)
+│       └── skin_metrics.json
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   └── result.html
+└── requirements.txt
+```
 
+## Setup & Run
 
-## 🧰 Prerequisites
-
-Make sure you have the following installed:
-
-- **Python 3.8+**
-- **pip** (Python package manager)
-- **virtualenv** (recommended)
-
-
-
-## ⚙️ Setup Instructions
-
-### 1️⃣ Clone or Extract the Project
-
-
-Manually install common packages:
-
-
-pip install flask pandas scikit-learn numpy joblib
-🧠 Model Training
-Before running the app, ensure the model is trained.
-
-
-python train_model.py
-### This will generate a trained model file (e.g., model.pkl).
-
-🌐 Running the Web Application
-To start the Flask server:
-
-
-python app.py
-By default, Flask runs on http://127.0.0.1:5000/
-Open this URL in your web browser.
-
-
-🧾 Example Commands (All-in-One)
-
-# Step 1: Create environment
+```powershell
+# 1. Create and activate virtual environment
 python -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 
-# Step 2: Install requirements
-pip install flask pandas scikit-learn numpy joblib
+# 2. Install dependencies
+pip install -r requirements.txt
 
-# Step 3: Run web app
+# 3. Start the web app
 python app.py
-🧑‍💻 Developer
+```
 
-    Sarvesh Tharun 
+Open **http://127.0.0.1:5000/** in your browser.
 
-🪪 License
-This project is for educational and research purposes only.
-Unauthorized commercial use is prohibited.
-
+> **Disclaimer:** Always consult a licensed veterinarian for diagnosis and treatment.

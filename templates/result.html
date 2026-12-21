@@ -1,0 +1,571 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Results - Animal Disease Predictor{% endblock %}
+
+{% block extra_styles %}
+    <style>
+        .combined-hero {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .combined-hero h1 {
+            margin: 0.45rem 0 0.5rem;
+            font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .combined-hero p {
+            margin: 0 auto;
+            max-width: 660px;
+            color: var(--ink-soft);
+            font-size: 0.96rem;
+        }
+
+        .mode-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 0.32rem 0.85rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .urgency-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.24rem 0.72rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid var(--border-strong);
+            background-color: var(--mist);
+            color: var(--ink);
+        }
+
+        .urgency-Urgent {
+            background-color: #FDF3EF;
+            border-color: #E3B9A8;
+            color: #7D2E14;
+        }
+
+        .urgency-High {
+            background-color: #FDF7EE;
+            border-color: #E6CFA8;
+            color: #6B4411;
+        }
+
+        .urgency-Moderate {
+            background-color: var(--mist);
+            border-color: var(--border-strong);
+            color: var(--ink);
+        }
+
+        .urgency-Routine {
+            background-color: #EDF7F4;
+            border-color: #B8DDD3;
+            color: #0D5549;
+        }
+
+        .result-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .result-main {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .result-disease {
+            margin: 0.45rem 0 0.4rem;
+            font-size: clamp(1.55rem, 3vw, 2.05rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .confidence-line {
+            margin: 0 0 1rem;
+            font-size: 0.96rem;
+            color: var(--ink-soft);
+        }
+
+        .confidence-line strong {
+            color: var(--ink);
+        }
+
+        .progress-track {
+            width: 100%;
+            max-width: 480px;
+            height: 12px;
+            background-color: var(--mist);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 999px;
+            min-width: 8px;
+        }
+
+        .uploaded-thumb {
+            width: 170px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-strong);
+            flex-shrink: 0;
+        }
+
+        .meta-box {
+            margin-top: 1.35rem;
+            background-color: var(--mist-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.2rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem 1.5rem;
+        }
+
+        .meta-box h4 {
+            margin: 0 0 0.25rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+        }
+
+        .meta-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--ink);
+        }
+
+        .advisory {
+            margin-top: 1.15rem;
+            padding: 0.85rem 1.05rem;
+            border-radius: var(--radius-sm);
+            background-color: #FDF7F2;
+            border: 1px solid #E8CFC0;
+            border-left: 4px solid #9A4A2E;
+            color: #4D2214;
+            font-size: 0.88rem;
+        }
+
+        /* Breakdown Table */
+        .breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.35rem;
+        }
+
+        .breakdown-table th,
+        .breakdown-table td {
+            padding: 0.75rem 0.65rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.93rem;
+        }
+
+        .breakdown-table th {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-soft);
+        }
+
+        .breakdown-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rank-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 23px;
+            height: 23px;
+            border-radius: 50%;
+            background-color: var(--mist);
+            color: var(--ink);
+            font-size: 0.76rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .rank-pill.rank-1 {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .prob-value {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .bar-track {
+            width: 100%;
+            min-width: 120px;
+            height: 11px;
+            background-color: var(--mist);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            min-width: 6px;
+        }
+
+        .bar-fill-0 { background-color: var(--accent); }
+        .bar-fill-1 { background-color: var(--accent-mid); }
+        .bar-fill-2 { background-color: var(--accent-soft); }
+
+        .model-footnote {
+            margin: 1rem 0 0;
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+        }
+
+        /* Patient Info */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .panel {
+            background-color: var(--mist-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.3rem;
+        }
+
+        .panel-title {
+            margin: 0 0 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .detail-label { color: var(--ink-soft); }
+        .detail-value { font-weight: 600; color: var(--ink); }
+
+        .species-tag {
+            background-color: var(--mist);
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 0.14rem 0.65rem;
+            font-size: 0.83rem;
+            font-weight: 700;
+        }
+
+        .symptom-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .symptom-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: var(--white);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 0.32rem 0.72rem;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+
+        .symptom-tag svg {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .meta-box,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .uploaded-thumb {
+                width: 100%;
+                height: 220px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+        {% if mode == 'both' and combined_summary %}
+        <section class="card-mist combined-hero">
+            <span class="mode-chip">Combined Symptom + Skin Photo Assessment</span>
+            <h1>{{ combined_summary.headline }}</h1>
+            <p>{{ combined_summary.detail }}</p>
+            <div style="margin-top: 1rem;">
+                <span class="urgency-pill urgency-{{ combined_summary.urgency }}">Overall Urgency: {{ combined_summary.urgency }}</span>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if symptom_result %}
+        <section class="card">
+            <div class="card-body">
+                <div class="result-top">
+                    <div class="result-main">
+                        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                            <span class="eyebrow" style="margin: 0;">Symptom Analysis · {{ symptom_result.meta.category }}</span>
+                            <span class="urgency-pill urgency-{{ symptom_result.meta.urgency }}">{{ symptom_result.meta.urgency }} Priority</span>
+                        </div>
+                        <h2 class="result-disease">{{ symptom_result.disease }}</h2>
+                        <p class="confidence-line">Species-filtered model confidence: <strong>{{ symptom_result.confidence }}%</strong></p>
+                        <div class="progress-track" role="progressbar" aria-valuenow="{{ symptom_result.confidence }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-fill" style="width: {{ symptom_result.confidence }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if symptom_result.low_confidence %}
+                <div class="advisory">
+                    <strong>Low confidence result:</strong> Selected symptoms overlap across multiple conditions. Consider adding more symptoms, uploading a skin photo if visible signs exist, or consulting a veterinarian.
+                </div>
+                {% endif %}
+
+                <div class="meta-box">
+                    <div>
+                        <h4>Overview</h4>
+                        <p>{{ symptom_result.meta.description }}</p>
+                    </div>
+                    <div>
+                        <h4>Recommended Next Step</h4>
+                        <p>{{ symptom_result.meta.action }}</p>
+                    </div>
+                </div>
+
+                <table class="breakdown-table">
+                    <thead>
+                        <tr>
+                            <th>Top {{ animal_data.animal_type }} Matches</th>
+                            <th>Probability</th>
+                            <th>Relative Likelihood</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d_name, d_prob in symptom_result.top_diseases %}
+                        <tr>
+                            <td>
+                                <span class="rank-pill {% if loop.index == 1 %}rank-1{% endif %}">{{ loop.index }}</span>
+                                {{ d_name }}
+                            </td>
+                            <td class="prob-value">{{ d_prob }}%</td>
+                            <td>
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-{{ loop.index0 }}" style="width: {{ d_prob }}%;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <p class="model-footnote">
+                    Source: {{ symptom_result.data_source }} ({{ symptom_result.n_diseases }} diseases, {{ symptom_result.n_samples }} samples, combined held-out accuracy {{ symptom_result.model_accuracy }}%{% if symptom_result.real_subset_accuracy is not none %}; pure Kaggle subset {{ symptom_result.real_subset_accuracy }}%{% endif %}).
+                </p>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if skin_result %}
+        <section class="card">
+            <div class="card-body">
+                <div class="result-top">
+                    <div class="result-main">
+                        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                            <span class="eyebrow" style="margin: 0;">Skin Photo Analysis · {{ skin_result.meta.category }}</span>
+                            <span class="urgency-pill urgency-{{ skin_result.meta.urgency }}">{{ skin_result.meta.urgency }} Priority</span>
+                        </div>
+                        <h2 class="result-disease">{{ skin_result.disease }}</h2>
+                        <p class="confidence-line">Visual model confidence: <strong>{{ skin_result.confidence }}%</strong></p>
+                        <div class="progress-track" role="progressbar" aria-valuenow="{{ skin_result.confidence }}" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-fill" style="width: {{ skin_result.confidence }}%;"></div>
+                        </div>
+                    </div>
+                    {% if image_preview %}
+                    <img class="uploaded-thumb" src="{{ image_preview }}" alt="Submitted animal skin photo">
+                    {% endif %}
+                </div>
+
+                {% if skin_result.scope_warning %}
+                <div class="advisory">
+                    <strong>Species coverage note:</strong> {{ skin_result.scope_warning }}
+                </div>
+                {% endif %}
+
+                {% if skin_result.low_confidence %}
+                <div class="advisory">
+                    <strong>Uncertain visual match:</strong> The photo may be blurry, poorly lit, or show a condition outside this model's classes. Retake in bright natural light close to the affected skin or consult a veterinarian.
+                </div>
+                {% endif %}
+
+                <div class="meta-box">
+                    <div>
+                        <h4>Overview</h4>
+                        <p>{{ skin_result.meta.description }}</p>
+                    </div>
+                    <div>
+                        <h4>Recommended Next Step</h4>
+                        <p>{{ skin_result.meta.action }}</p>
+                    </div>
+                </div>
+
+                <table class="breakdown-table">
+                    <thead>
+                        <tr>
+                            <th>Top Visual Predictions</th>
+                            <th>Probability</th>
+                            <th>Relative Likelihood</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d_name, d_prob in skin_result.top_diseases %}
+                        <tr>
+                            <td>
+                                <span class="rank-pill {% if loop.index == 1 %}rank-1{% endif %}">{{ loop.index }}</span>
+                                {{ d_name }}
+                            </td>
+                            <td class="prob-value">{{ d_prob }}%</td>
+                            <td>
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-{{ loop.index0 }}" style="width: {{ d_prob }}%;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <p class="model-footnote">
+                    Model: {{ skin_result.model_name }} — {{ skin_result.model_note }}
+                </p>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="card">
+            <div class="card-body">
+                <div class="section-heading">
+                    <h2 class="section-title">Submitted Animal Summary</h2>
+                </div>
+                <div class="info-grid">
+                    <div class="panel">
+                        <h3 class="panel-title">Basic Details</h3>
+                        <div class="detail-row">
+                            <span class="detail-label">Animal Type</span>
+                            <span class="species-tag">{{ animal_data.animal_type }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Breed</span>
+                            <span class="detail-value">{{ animal_data.breed }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Age</span>
+                            <span class="detail-value">{{ animal_data.age }} years</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Gender</span>
+                            <span class="detail-value">{{ animal_data.gender }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Temperature</span>
+                            <span class="detail-value">{{ animal_data.temperature }} °C</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Skin Photo</span>
+                            <span class="detail-value">{{ image_filename or 'Not provided' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3 class="panel-title">Reported Symptoms ({{ selected_symptoms | length }})</h3>
+                        {% if selected_symptoms %}
+                        <div class="symptom-tags">
+                            {% for symptom in selected_symptoms %}
+                            <span class="symptom-tag">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                {{ symptom }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p style="margin: 0; color: var(--ink-soft); font-size: 0.92rem;">Not provided — assessment used the uploaded skin photo.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="actions no-print">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"/>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                </svg>
+                New Assessment
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                Print Summary
+            </button>
+        </div>
+{% endblock %}

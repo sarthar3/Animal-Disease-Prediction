@@ -1,0 +1,23 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw extracted Kaggle datasets (large, not needed at runtime)
+Dataset/
+datasets/
+
+# Large Hugging Face downloaded weights (auto-downloaded by skin_model.py if missing)
+models/skin/vet_dermatology.pt
+models/skin/cattle_vit/
+
+# Environment / secrets / OS
+.env
+.DS_Store
+Thumbs.db
+*.log

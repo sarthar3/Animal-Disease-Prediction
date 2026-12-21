@@ -1,0 +1,14 @@
+{
+  "cattle": {
+    "classes": [
+      "Foot and Mouth Disease",
+      "Healthy",
+      "Lumpy Skin Disease"
+    ],
+    "test_accuracy": 92.8,
+    "n_total": 3244,
+    "n_test": 649,
+    "backbone": "mobilenetv3_large_100",
+    "size_mb": 17.0
+  }
+}
