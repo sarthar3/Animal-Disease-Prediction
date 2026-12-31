@@ -1,0 +1,233 @@
+[
+  {
+    "file": "01_dog_demodicosis.jpg",
+    "src": "Dataset\\archive (4)\\test\\demodicosis\\1-10-_jpg.rf.4cd37faa7c4842dc84c636c58d61b72d.jpg",
+    "input": {
+      "animal_type": "Dog",
+      "breed": "Labrador",
+      "age": 1.5,
+      "gender": "Male",
+      "temperature": 38.6
+    },
+    "symptoms": [
+      "Hair Loss",
+      "Crusty / Scaly Skin",
+      "Itching",
+      "Skin Lesions / Rash",
+      "Redness"
+    ],
+    "symptom_pred": "Canine Fungal / Mange Infection",
+    "symptom_conf": 65.1,
+    "skin_pred": "Demodicosis",
+    "skin_conf": 99.9,
+    "scope_warning": false
+  },
+  {
+    "file": "02_dog_dermatitis.jpg",
+    "src": "Dataset\\archive (4)\\test\\Dermatitis\\1000010536_x4_jpg.rf.a7cad2e3b94215381440871281245960.jpg",
+    "input": {
+      "animal_type": "Dog",
+      "breed": "Golden Retriever",
+      "age": 4.0,
+      "gender": "Female",
+      "temperature": 38.5
+    },
+    "symptoms": [
+      "Itching",
+      "Redness",
+      "Skin Lesions / Rash",
+      "Hair Loss",
+      "Swelling"
+    ],
+    "symptom_pred": "Canine Skin Allergy / Dermatitis",
+    "symptom_conf": 69.8,
+    "skin_pred": "Dermatitis",
+    "skin_conf": 94.3,
+    "scope_warning": false
+  },
+  {
+    "file": "03_dog_fungal_infection.jpg",
+    "src": "Dataset\\archive (4)\\test\\Fungal_infections\\1090_jpg.rf.29051c51a9be6c1832ea6fc64b1baadd.jpg",
+    "input": {
+      "animal_type": "Dog",
+      "breed": "Beagle",
+      "age": 3.0,
+      "gender": "Male",
+      "temperature": 38.7
+    },
+    "symptoms": [
+      "Hair Loss",
+      "Crusty / Scaly Skin",
+      "Itching",
+      "Skin Lesions / Rash",
+      "Wounds / Sores"
+    ],
+    "symptom_pred": "Canine Fungal / Mange Infection",
+    "symptom_conf": 73.1,
+    "skin_pred": "Fungal Infections",
+    "skin_conf": 93.8,
+    "scope_warning": false
+  },
+  {
+    "file": "04_dog_healthy_skin_parvo_symptoms.jpg",
+    "src": "Dataset\\archive (4)\\test\\Healthy\\075_jpg.rf.f10d5301e05f89372e15d834b4ed7cee.jpg",
+    "input": {
+      "animal_type": "Dog",
+      "breed": "German Shepherd",
+      "age": 0.8,
+      "gender": "Male",
+      "temperature": 39.8
+    },
+    "symptoms": [
+      "Vomiting",
+      "Diarrhea",
+      "Appetite Loss",
+      "Lethargy",
+      "Fever",
+      "Bleeding"
+    ],
+    "symptom_pred": "Canine Parvovirus",
+    "symptom_conf": 86.7,
+    "skin_pred": "Healthy",
+    "skin_conf": 95.6,
+    "scope_warning": false
+  },
+  {
+    "file": "05_dog_hypersensitivity.jpg",
+    "src": "Dataset\\archive (4)\\test\\Hypersensitivity\\1720_jpg.rf.e4ce53f9bec6161342d04986505c94c9.jpg",
+    "input": {
+      "animal_type": "Dog",
+      "breed": "Bulldog",
+      "age": 2.5,
+      "gender": "Female",
+      "temperature": 38.4
+    },
+    "symptoms": [
+      "Itching",
+      "Redness",
+      "Skin Lesions / Rash",
+      "Swelling",
+      "Hair Loss"
+    ],
+    "symptom_pred": "Canine Skin Allergy / Dermatitis",
+    "symptom_conf": 72.3,
+    "skin_pred": "Hypersensitivity / Allergic Dermatitis",
+    "skin_conf": 97.5,
+    "scope_warning": false
+  },
+  {
+    "file": "06_dog_ringworm.jpg",
+    "src": "Dataset\\archive (4)\\test\\ringworm\\1000010696_x4_jpg.rf.0b02a58526f2a868949552a8bfbde719.jpg",
+    "input": {
+      "animal_type": "Dog",
+      "breed": "Mixed / Other",
+      "age": 1.2,
+      "gender": "Female",
+      "temperature": 38.6
+    },
+    "symptoms": [
+      "Hair Loss",
+      "Crusty / Scaly Skin",
+      "Skin Lesions / Rash",
+      "Itching"
+    ],
+    "symptom_pred": "Canine Fungal / Mange Infection",
+    "symptom_conf": 70.8,
+    "skin_pred": "Ringworm",
+    "skin_conf": 100.0,
+    "scope_warning": false
+  },
+  {
+    "file": "07_cow_foot_and_mouth.jpg",
+    "src": "Dataset\\archive (3)\\Cows datasets\\foot-and-mouth\\-10-_jpg.rf.41fcfc66abb914e0e35794d81ad6c11a.jpg",
+    "input": {
+      "animal_type": "Cow",
+      "breed": "Holstein",
+      "age": 3.5,
+      "gender": "Female",
+      "temperature": 40.3
+    },
+    "symptoms": [
+      "Lameness",
+      "Fever",
+      "Wounds / Sores",
+      "Appetite Loss",
+      "Swelling"
+    ],
+    "symptom_pred": "Foot and Mouth Disease",
+    "symptom_conf": 81.5,
+    "skin_pred": "Foot and Mouth Disease",
+    "skin_conf": 100.0,
+    "scope_warning": false
+  },
+  {
+    "file": "08_cow_healthy_skin_mastitis_symptoms.jpg",
+    "src": "Dataset\\archive (3)\\Cows datasets\\healthy\\Ayrshirecattle0.jpg",
+    "input": {
+      "animal_type": "Cow",
+      "breed": "Jersey",
+      "age": 5.0,
+      "gender": "Female",
+      "temperature": 39.9
+    },
+    "symptoms": [
+      "Swelling",
+      "Redness",
+      "Fever",
+      "Appetite Loss",
+      "Lethargy"
+    ],
+    "symptom_pred": "Bovine Mastitis",
+    "symptom_conf": 83.6,
+    "skin_pred": "Healthy",
+    "skin_conf": 98.9,
+    "scope_warning": false
+  },
+  {
+    "file": "09_cow_lumpy_skin.jpg",
+    "src": "Dataset\\archive (3)\\Cows datasets\\lumpy\\100_jpg.rf.5126a763111433d3c5366ec9e4840e8d.jpg",
+    "input": {
+      "animal_type": "Cow",
+      "breed": "Brahman",
+      "age": 4.0,
+      "gender": "Male",
+      "temperature": 40.4
+    },
+    "symptoms": [
+      "Skin Lesions / Rash",
+      "Swelling",
+      "Fever",
+      "Hair Loss",
+      "Nasal Discharge",
+      "Eye Discharge"
+    ],
+    "symptom_pred": "Lumpy Skin Disease",
+    "symptom_conf": 88.3,
+    "skin_pred": "Lumpy Skin Disease",
+    "skin_conf": 100.0,
+    "scope_warning": false
+  },
+  {
+    "file": "10_cat_ringworm_fallback.jpg",
+    "src": "Dataset\\archive (4)\\test\\ringworm\\1000010776_x16_jpg.rf.a06619c83de32fb65556c9bd287efc3c.jpg",
+    "input": {
+      "animal_type": "Cat",
+      "breed": "Persian",
+      "age": 2.0,
+      "gender": "Female",
+      "temperature": 38.7
+    },
+    "symptoms": [
+      "Hair Loss",
+      "Crusty / Scaly Skin",
+      "Itching",
+      "Skin Lesions / Rash",
+      "Redness"
+    ],
+    "symptom_pred": "Feline Skin / Ringworm Infection",
+    "symptom_conf": 99.0,
+    "skin_pred": "Ringworm",
+    "skin_conf": 97.2,
+    "scope_warning": true
+  }
+]
